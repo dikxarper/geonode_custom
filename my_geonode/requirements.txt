@@ -1,0 +1,3 @@
+# GeoNode: stick to the stable stack (avoids Django 5.x conflicts)
+GeoNode==4.4.3
+redis>=5,<6

@@ -1,0 +1,282 @@
+{% load i18n %}
+{% load static %}
+{% load client_version %}
+<!DOCTYPE html>
+<html class="msgapi">
+
+<head> 
+    {% include './geonode-mapstore-client/snippets/head.html' %} 
+    {% include './geonode-mapstore-client/snippets/loader_style.html' %} 
+    
+    {% block custom_theme %} 
+        {% include './geonode-mapstore-client/snippets/custom_theme.html' %} 
+    {% endblock %} 
+    
+    {% block extra_style %} 
+    {% endblock %} 
+
+    {% block extra_head %}
+        <link 
+            rel="stylesheet" 
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
+            integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" 
+            crossorigin="anonymous" 
+            referrerpolicy="no-referrer"
+        > 
+    {% endblock %}
+</head>
+
+<body class="msgapi ms2" data-ms2-container="ms2">
+    <div class="gn-page-wrapper {% if request.user_agent.is_mobile %}gn-mobile{% else %}gn-desktop{% endif %}">
+        <div class="gn-theme gn-homepage"> 
+            {% include './geonode-mapstore-client/_geonode_config.html' %}
+
+            {% block header %} 
+                {% include './geonode-mapstore-client/snippets/header.html' with show_hero=True %} 
+            {% endblock %}
+
+            {% block content %}
+            <div class="gn-container" style="margin-bottom: 2rem">
+                <div class="gn-content">
+                    <div style="padding:1rem; text-align:center; font-size:1.25rem; font-weight:700;"> 
+                        {% trans "Development of methods for assessing the risk of moraine lake outbursts in hard-to-access areas of Ile-Alatau" %} 
+                    </div>
+                    <div>
+                        <p> {% trans "Scientific and technical program under Committee of Science of the Ministry of Science and Higher Education of the Republic of Kazakhstan" %}<br /> 
+                            {% trans "IRN BR21882365, implementation period 2023–2025." %} 
+                        </p> <br />
+                        <p> 
+                            {% trans "Priority area:" %} {% trans "Rational use of water resources, wildlife and flora, and ecology." %}
+                        </p> <br />
+                        <p>
+                            <i>{% trans "Program objective" %}</i>:
+                            {% trans "Study of the factors that contribute to flood and debris-flow hazards resulting from the overflow of moraine lakes located in remote, high-mountain areas of Ile-Alatau, using ground observations, aerial survey data, and Earth observation (remote sensing) data." %}
+                        </p> <br />
+                        <p>
+                            <i>{% trans "Program tasks" %}</i><br />
+                            {% trans "2023: Acquisition of aerial and satellite imagery, meteorological data, and attribute information; creation of topographic plans at various scales and for different purposes; data vectorization." %}<br />
+                            {% trans "2024: Development of a technology for determining the size and elevation characteristics of the water surface of glacial lakes using remote-sensing methods; monitoring of glacial lakes using aerial and satellite data." %}<br />
+                            {% trans "2025: Development of a technology for assessing the condition of moraine lakes, including glacial lake outburst risk and changes in glacier relief; assessment of the impact of glacier dynamics on lake filling using the Ile-Alatau area as a case study; development of a web-GIS portal for monitoring moraine lakes to support flood and debris-flow early warning for the Ile-Alatau region." %}
+                        </p>
+                        <p> <i>{% trans "Direct outputs:" %}</i><br />
+                            - {% trans "Information database of moraine lakes: vector data based on aerial surveys, meteorological data, thematic datasets derived from remote sensing, topographic basemaps, and attribute information describing glacial lakes." %}<br />
+                            - {% trans "Technologies for determining the size and elevation characteristics of the water surface of glacial lakes using remote-sensing methods." %}<br />
+                            - {% trans "Monitoring of moraine lakes using aerial survey data, including processing of aerial survey datasets." %}<br />
+                            - {% trans "Technology for assessing the condition of moraine (glacial) lakes, including:" %}<br />
+                            – {% trans "risks of glacial lake outburst;" %}<br />
+                            – {% trans "annual and seasonal dynamics of surrounding glaciers (changes in glacier relief);" %}<br />
+                            – {% trans "assessment of the impact of glacier dynamics on lake filling, using a test area within Ile-Alatau." %}<br />
+                            - {% trans "Web-GIS portal for monitoring moraine lakes to support flood and debris-flow early warning for the Ile-Alatau region." %}
+                        </p>
+                
+                           <button
+                            data-bs-toggle="collapse"
+                            data-bs-target="#pubsCollapse"
+			    data-toggle="collapse"
+			    data-target="#pubsCollapse"
+                            aria-expanded="false"
+                            aria-controls="pubsCollapse"
+                            style="padding: 8px 16px; text-decoration: none; border: 0; border-radius: 4px;">
+                            {% trans "List of Publications" %}
+                        </button>
+
+                        <div class="collapse mt-3" id="pubsCollapse" style="margin-top: 12px;">
+                            <div class="card card-body" style="border-radius: 6px; padding: 16px;">
+
+                                <div style="margin: 0 0 8px 0; font-size: 1.1rem; font-weight: 700;">
+                                    {% trans "List of CQASHE publications:" %}
+                                </div>
+
+                                <ol class="mb-0" style="padding-left: 18px; margin: 0; text-align: justify;">
+
+                                    <li style="margin-bottom: .5rem;">
+                                        {% trans "Nurakynov S.M., Merekeyev A.A., Iskaliyeva G.M., Baygurin Zh.D. Assessment of glacier mass balance changes using remotely sensed Earth observation data. <i>Bulletin of the Almaty University of Power Engineering and Telecommunications</i>, 2024, No. 2, 14 pp." %}
+                                        <a href="https://doi.org/10.51775/2790-0886_2024_65_2_117" target="_blank" rel="noopener">
+                                            https://doi.org/10.51775/2790-0886_2024_65_2_117
+                                        </a>
+                                    </li>
+
+                                    <li style="margin-bottom: .5rem;">
+                                        {% trans "Iskaliyeva G.M., Sydyk N.K., Merekeyev A.A., Amangeldi A.A., Aldiyarova A.A. Accuracy assessment of determining the areas of small lakes based on remote sensing data. <i>Journal of Geography and Environmental Management</i>, 2025, 75 (4), pp. 70–78." %}
+                                        <a href="https://doi.org/10.26577/JGEM.2024.v75.i4.6" target="_blank" rel="noopener">
+                                            https://doi.org/10.26577/JGEM.2024.v75.i4.6
+                                        </a>
+                                    </li>
+
+                                    <li style="margin-bottom: .5rem;">
+                                        {% trans "Iskaliyeva G.M., Sagat M.S., Kaipbayev E.T., Sydyk N.K. Current state of small lakes according to archival and aerospace data // <i>Bulletin of WKU</i>, 2024, Vol. 96, No. 4, pp. 236–236." %}
+                                        DOI 10.37238/2960-1371.2960-138X.2024.96(4).108
+                                    </li>
+
+                                    <li style="margin-bottom: .5rem;">
+                                        {% trans "Merekeyev A.A., Iskaliyeva G.M., Gaipova A.B., Amangeldi A.A., Sagat M.S., Sydyk N.K. Methods of monitoring moraine lakes in Central Asia under climate change. <i>Izdenister Natizheler</i>, 2025, (2 (106)), pp. 469–480." %}
+                                        <a href="https://doi.org/10.37884/2-2025/47" target="_blank" rel="noopener">
+                                            https://doi.org/10.37884/2-2025/47
+                                        </a>
+                                    </li>
+
+                                    <li style="margin-bottom: .5rem;">
+                                        {% trans "Sagat M.S., Sydyk N.K., Iskaliyeva G.M., Merekeyev A.A., Amangeldi A.A., Abishev B.Zh. Assessment of the condition of moraine lakes in remote areas of the Ile Alatau using remote sensing data. <i>Gylym zhane Bilim</i>, 2025, Vol. 5, No. 3 (80), pp. 295–307." %}
+                                        <a href="https://doi.org/10.52578/2305-9397-2025-3-5-295-307" target="_blank" rel="noopener">
+                                            https://doi.org/10.52578/2305-9397-2025-3-5-295-307
+                                        </a>
+                                    </li>
+
+                                    <li style="margin-bottom: .5rem;">
+                                        {% trans "Amangeldi A.A., Iskaliyeva G.M., Merekeyev A.A., Sagat M.S. Analysis of glacier and moraine lake area changes in the Turgen River basin. <i>Hydrometeorology and Ecology</i>, 2025, No. 4, pp. 47–57." %}
+                                        <a href="https://doi.org/10.54668/2789-6323-2025-119-4-47-57" target="_blank" rel="noopener">
+                                            https://doi.org/10.54668/2789-6323-2025-119-4-47-57
+                                        </a>
+                                    </li>
+
+                                </ol>
+
+                                <div style="margin: 14px 0 6px 0; font-size: 1.1rem; font-weight: 700;">
+                                    {% trans "Monograph:" %}
+                                </div>
+
+                                <p style="margin: 0;">
+                                    {% trans "Sydyk N.K., Iskaliyeva G.M., Kaldybayev A.A., Merekeyev A.A., Abishev B.Zh., Amangeldi A.A., and Sagat M.S. Assessment of the condition of glaciers and moraine lakes in the Ile Alatau using remote sensing data. – 2025." %}
+                                </p>
+
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <section style="background:#285a6d; color:#fff; padding:24px 16px;">
+                <div class="gn-container">
+                    <div class="gn-content">
+                        <div style=" display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap;">
+
+                            <div style="flex:1 1 260px; min-width:260px;">
+                                <h2 style="font-size:1.25rem; font-weight:700; margin:0 0 16px;">{% trans "Contact us" %}</h2>
+
+                                <p style="margin:0 0 8px; line-height:1.55;">
+                                    <strong>{% trans "Address" %}:</strong>
+				    {% trans "050020, Republic of Kazakhstan, Almaty" %}, Каменское плато, садоводческое товарищество «Ионосфера», 117
+                                </p>
+
+                                <p style="margin:0 0 8px; line-height:1.55;">
+                                    <strong>{% trans "Phones" %}:</strong>
+                                    <a href="tel:+77273803054" style="color:#fff; text-decoration:underline;">8 (727) 380-30-54</a>,
+                                    <a href="tel:+77002224986" style="color:#fff; text-decoration:underline;">+7 (700) 222-49-86</a>,
+                                    <a href="tel:+77078344849" style="color:#fff; text-decoration:underline;">+7 (707) 834-48-49</a>
+                                </p>
+
+                                <p style="margin:0 0 8px; line-height:1.55;">
+                                    <strong>{% trans "E-mail" %}:</strong>
+                                    <a href="mailto:ionos@ionos.kz" style="color:#fff; text-decoration:underline;">ionos@ionos.kz</a>,
+                                    <a href="mailto:admin01@mail.ru" style="color:#fff; text-decoration:underline;">admin01@mail.ru</a>
+                                </p>
+
+                                <p style="margin:0 0 8px; line-height:1.55;">
+                                    <strong>{% trans "Working hours" %}:</strong>
+                                    {% trans "Mon–Fri from 09:00 to 17:00, break 13:00–13:30" %}
+                                </p>
+                            </div>
+
+                            <div style="flex:1 1 250px; min-width:250px;">
+                                <iframe
+                                    src="https://www.google.com/maps?q=43.1757893,76.953534+(%D0%98%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%20%D0%98%D0%BE%D0%BD%D0%BE%D1%81%D1%84%D0%B5%D1%80%D1%8B)&hl={{ LANGUAGE_CODE|default:'en' }}&z=17&output=embed"
+                                    title="{% trans 'Institute of Ionosphere location map' %}" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+                                    style="width:100%; height:220px; border:0; border-radius:4px; background:#0e2d38;">
+                                </iframe>
+
+                                <a href="https://www.google.com/maps/place/Too+%22Institut+Ionosfery%22/@43.1757893,76.953534,18z"
+                                    target="_blank" rel="noopener"
+                                    style="display:inline-block; margin-top:6px; color:#fff; text-decoration:underline;">
+                                    {% trans "Open in Google Maps" %}
+                                </a>
+                            </div>
+
+                            <div style="flex:1 1 260px; min-width:260px;">
+                                <h3 style="font-size:1.25rem; font-weight:700; margin:0 0 16px;">{% trans "Follow us on" %}</h3>
+                                <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                                    <a href="https://www.instagram.com/ionoskz/" target="_blank" rel="noopener"
+                                        aria-label="{% trans 'Instagram' %}"
+                                        style="display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:6px; background:#ffffff; text-decoration:none;">
+                                        <i 
+                                            class="fa-brands fa-instagram"
+                                            style="font-size:21px; line-height:1; color:#E4405F;"
+                                        ></i>
+                                    </a>
+                                    <a href="https://www.linkedin.com/company/ionos-kz/posts/?feedView=all"
+                                        target="_blank" rel="noopener" aria-label="{% trans 'LinkedIn' %}"
+                                        style="display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:6px; background:#ffffff; text-decoration:none;">
+                                        <i 
+                                            class="fa-brands fa-linkedin-in"
+                                            style="font-size:21px; line-height:1; color:#0A66C2;"
+                                        ></i>
+                                    </a>
+                                    <a href="https://www.facebook.com/ionos.kz/" target="_blank" rel="noopener"
+                                        aria-label="{% trans 'Facebook' %}"
+                                        style="display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:6px; background:#ffffff; text-decoration:none;">
+                                        <i 
+                                            class="fa-brands fa-facebook-f"
+                                            style="font-size:21px; line-height:1; color:#1877F2;"
+                                        ></i>
+                                    </a>
+                                    <a href="https://www.tiktok.com/@ionoskazakhstan" target="_blank" rel="noopener"
+                                        aria-label="{% trans 'TikTok' %}"
+                                        style="display:inline-flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:6px; background:#ffffff; text-decoration:none;">
+                                        <i 
+                                            class="fa-brands fa-tiktok"
+                                            style="font-size:21px; line-height:1; color:#000;"
+                                        ></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+            {% endblock %}
+
+            {% block container %}
+            <div id="ms-container">
+                <div class="gn-main-event-container">
+                    <div class="gn-main-event-content">
+                        <div class="gn-main-loader"></div>
+                        <div class="gn-main-event-text"></div>
+                    </div>
+                </div>
+            </div>
+            {% endblock %}
+
+            <script>
+                window.addEventListener('mapstore:ready', function (event) {
+                    const msAPI = event.detail;
+                    msAPI.setPluginsConfig([
+                        { name: 'SaveAs', cfg: { closeOnSave: true } },
+                        { name: 'DeleteResource' },
+                        { name: 'DownloadResource' },
+                        { name: 'Notifications' }
+                    ]);
+                });
+            </script>
+
+            {% block ms_scripts %}
+                <script id="gn-script" src="{% static 'mapstore/dist/js/gn-components.js' %}?{% client_version %}"></script>
+            {% endblock %}
+
+            {% block scripts %}
+                <script src="{% static "lib/js/jquery.min.js" %}"></script>
+                <script src="{% static "lib/js/bootstrap.min.js" %}"></script>
+                <script type="text/javascript">
+                    // enable dropdown functionalities
+                    $('.dropdown-toggle').dropdown();
+                </script>
+            {% endblock %}
+        </div>
+    </div>
+</body>
+
+</html>
+~
+
+
